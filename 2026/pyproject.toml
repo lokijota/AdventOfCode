@@ -1,0 +1,25 @@
+[project]
+name = "AOC2026"
+version = "0.1.0"
+description = "Advent of Code 2026"
+readme = "README.md"
+authors = [
+    { name = "Jota", email = "joao.pedro.martins@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "scipy>=1.18.1",
+    "sympy>=1.14.0",
+]
+
+[project.scripts]
+2026 = "2026:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+package = false
