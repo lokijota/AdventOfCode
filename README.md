@@ -17,3 +17,6 @@ Advent of Code challenges, years 2024+. Older solutions are in individual repos 
 [2026](2026/) - Again going for Python. 12 exercises only.
 
 *Credit where credit is due to Eric Wastl's great work creating the [Advent of Code](https://adventofcode.com/) since 2015*
+
+
+**NOTE LICENSE**: [MIT NON-AI](https://raw.githubusercontent.com/non-ai-licenses/non-ai-licenses/main/NON-AI-MIT)
