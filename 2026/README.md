@@ -1,6 +1,6 @@
 # Advent Of Code 2026
 
-Coding in Python 3.15.1. Trying uv (https://docs.astral.sh/uv/) as a package manager. 
+Coding in Python 3.15.1. Again usign uv (https://docs.astral.sh/uv/) as a package manager. No AI used (what would be the point?)
 
 # uv
 
