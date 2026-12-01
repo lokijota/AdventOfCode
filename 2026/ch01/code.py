@@ -1,5 +1,6 @@
 import sys
 import time
+import math
 # assuming jotalibrary.py is in the same directory / for the code to work we run the python from the top level directory
 sys.path.append(".") 
 from jotalibrary import *
@@ -13,7 +14,6 @@ with open('ch01/input.txt') as f:
 
 data = lines
 
-print(data)
 ## functions
 
 ## part 1
@@ -21,9 +21,18 @@ print(data)
 start_time = time.time()
 result = 0
 
-result = 123
+id_count = { }
 
-print("Result part 1: ", result) # 962
+for line in lines:
+    line = int(line)
+    if line in id_count:
+        id_count[line] += 1
+    else:
+        id_count[line] = 1
+
+result = math.prod(sorted(id_count, key=id_count.get, reverse=True)[:3])
+
+print("Result part 1: ", result) # 99912526
 print("--- %s seconds ---" % (time.time() - start_time))
 
 ## part 2
@@ -31,9 +40,7 @@ print("--- %s seconds ---" % (time.time() - start_time))
 start_time = time.time()
 result = 0
 
+result = math.prod(sorted(id_count, key=id_count.get, reverse=True)[-3:])
 
-
-result = 456
-
-print("Result part 2: ", result) # 5782
+print("Result part 2: ", result) # 544753692
 print("--- %s seconds ---" % (time.time() - start_time))

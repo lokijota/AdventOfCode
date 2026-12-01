@@ -1,0 +1,25 @@
+# Advent Of Code 2026
+
+Coding in Python 3.15.1. Trying uv (https://docs.astral.sh/uv/) as a package manager. 
+
+# uv
+
+Setup steps:
+
+- Installed as per guidance on `uv` docs.
+- Created a folder for AOC 2026 and cd'd into it
+- `uv init --python 3.15` to create the project in the current
+- Updated the contents of `pyproject.toml` (e.g., add the part about `package = false`)
+- Remove the src folder
+- `source .venv/bin/activate` to activate the environment (needed before running the code)
+- `uv add numpy`, etc. to add python packages
+- If there is an error with Vs Code not using the right Python environment, do: View > Command Pallete > Python: Select Interpreter.
+
+(add several small issues with this, for some reason, *sigh*)
+
+# Notes on the execises
+
+- **Day 01**: Simple, solvable just with dictionaries/list/mult.
+
+
+Also: coding in vscode using **vim**, for old-times sake.
