@@ -20,7 +20,8 @@ Setup steps:
 # Notes on the execises
 
 - **Day 01**: Simple, solvable just with dictionaries/list/mult.
-1 **Day 02**: Simple and fast. Not elegant solutions, but work and are fast.
+- **Day 02**: Simple and fast. Not elegant solutions, but work and are fast.
+- **Day 03**: Part 1 was simple, more about picking a data structure. Part 2 was more complicated with the rotation arithmetic.
 
 
 Also: coding in vscode using **vim**, for old-times sake.
