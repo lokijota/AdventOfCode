@@ -22,6 +22,7 @@ Setup steps:
 - **Day 01**: Simple, solvable just with dictionaries/list/mult.
 - **Day 02**: Simple and fast. Not elegant solutions, but work and are fast.
 - **Day 03**: Part 1 was simple, more about picking a data structure. Part 2 was more complicated with the rotation arithmetic.
+- **Day 04**: Took me some time thinking about it, until I realized is was simply splitting in blocks of different sizes and matching them.
 
 
 Also: coding in vscode using **vim**, for old-times sake.

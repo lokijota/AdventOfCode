@@ -16,7 +16,7 @@ with open('ch04/input.txt') as f:
 
 def match(str1, str2):
 
-    str2 = str2.ljust(len(str1), '?')
+    str2 = str2.ljust(len(str1), '?') # this is probably adding quite a bit of overhead in the 2nd part of the problem
     new_str1 = ''
 
     for idx, char in enumerate(str1):
@@ -74,5 +74,32 @@ print("--- %s seconds ---" % (time.time() - start_time))
 start_time = time.time()
 result = 0
 
-print("Result part 2: ", result) # 
+line = ''.join(lines)
+
+# same code as above, but now we have a single line to process, so we can just break when we find the first match
+# should have put it in a function, but oh well
+
+min_block = 6
+max_block = len(line.rstrip('?'))
+
+for block_size in range(min_block, max_block+1):
+    blocks = wrap(line, block_size)
+
+    is_match = True
+    match_block = blocks[0]
+    for block in blocks[1:]:
+        is_block_match, match_block = match(match_block, block)
+        if not is_block_match:
+            is_match = False
+            break
+
+    if is_match:
+        result += block_size
+        print(match_block)
+        break
+
+# print(f"{line}, range: {min_block} - {max_block}, found block size: {block_size}")
+
+
+print("Result part 2: ", result) # 1965, runs in 2.5 seconds
 print("--- %s seconds ---" % (time.time() - start_time))
