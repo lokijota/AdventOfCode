@@ -23,6 +23,7 @@ Setup steps:
 - **Day 02**: Simple and fast. Not elegant solutions, but work and are fast.
 - **Day 03**: Part 1 was simple, more about picking a data structure. Part 2 was more complicated with the rotation arithmetic.
 - **Day 04**: Took me some time thinking about it, until I realized is was simply splitting in blocks of different sizes and matching them.
+- **Day 05**: Really happy with this one. It runs very fast, too. I almost went into generating lists of commands to execute (buttons to press), then just defined lambdas and apply them to the entire list of previously obtained numbers. Felt very good to solve this one! Thinking pays off.
 
 
 Also: coding in vscode using **vim**, for old-times sake.
