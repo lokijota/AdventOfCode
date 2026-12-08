@@ -67,5 +67,22 @@ print("--- %s seconds ---" % (time.time() - start_time))
 start_time = time.time()
 result = 0
 
-print("Result part 2: ", result) #
+while True:
+    for number in numbers:
+        for button in buttons:
+            button_press_result = button[0](number, button[1])
+            if button_press_result < 10000:
+                numbers_of_this_press.add(button_press_result)
+    
+    len_numbers = len(numbers)
+    numbers.update(numbers_of_this_press)
+    if len(numbers) == len_numbers:
+        break
+
+    numbers_of_this_press = set()
+    print(len(numbers), sum(numbers))
+
+result = sum(numbers)
+
+print("Result part 2: ", result) # 39998223
 print("--- %s seconds ---" % (time.time() - start_time))
