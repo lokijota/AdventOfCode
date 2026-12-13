@@ -1,5 +1,6 @@
 import sys
 import time
+import numpy
 # assuming jotalibrary.py is in the same directory / for the code to work we run the python from the top level directory
 sys.path.append(".") 
 from jotalibrary import *
@@ -38,7 +39,7 @@ for line in lines:
     for it in destinations:
         counts.setdefault(int(it), []).append(origin)
 
-# find a corner
+# find the corners (I only need one, but)
 corners = []
 for c in counts.keys():
     if len(counts[c]) == 2:
@@ -48,10 +49,11 @@ for c in counts.keys():
 top_row = []
 
 top_row.append(corners[0])
-next_coord = counts[corners[0]][0] # arbitrarily pick one and stipulate that it goes to the right / it is connected to 3
+next_coord = counts[corners[0]][0] # arbitrarily pick one corner and stipulate that we're going to find the nodes to its right
 top_row.append(next_coord)
 
-# now fill in the "top" row
+# now fill in the "top" row, by lookign by nodes with 3 surrounding connections, or 2 when we get to the other extreme
+# I could stop as soon as I got to the half-way point, but.
 while next_coord != -1:
     for connection in counts[next_coord]:
         if connection not in top_row:
@@ -72,7 +74,7 @@ print(f"Top row: {top_row}")
 # the coordinate we want to find is (target_coord_rowcol, target_coord_rowcol) - the center of the square
 target_coord_rowcol = len(top_row) // 2
 
-# and now go straight down vertically from the central
+# and now go straight down vertically from the central point of the top edge
 vertical_central_column = [top_row[target_coord_rowcol]]
 adjacent = top_row[target_coord_rowcol-1:target_coord_rowcol+2]
 
@@ -104,7 +106,7 @@ while current_row != target_coord_rowcol:
                 # print(f"  ... next_vertical_element will be: {connection}")
                 next_vertical_element = connection
         
-        print(f"Adding to the vertical column: {next_vertical_element}")
+        # print(f"Adding to the vertical column: {next_vertical_element}")
         vertical_central_column.append(next_vertical_element)
         current_row += 1
         adjacent = new_adjacent
@@ -120,8 +122,7 @@ while current_row != target_coord_rowcol:
 # print(vertical_central_column)
 result = vertical_central_column[-1]
 
-# print(target_coord_rowcol, top_row)
-adjacent = None
+adjacent = None # caused some issues with part 2 :p 
 
 print("Result part 1: ", result) # 972
 print("--- %s seconds ---" % (time.time() - start_time))
@@ -198,11 +199,112 @@ while row < len(top_row):
 #     print(len(counts[p]))
 
 # part 2.2 -- find the flips and rotations
+light_positions = dict()
+
 for idr, row in enumerate(coordinate_map):
     for idc, value in enumerate(row):
         if value in [1, 2, 3, 2026]:
             print(f"{value} is at ({idr},{idc})")
+            light_positions[value] = (idr, idc)
 
+print(light_positions)
 
-print("Result part 2: ", result) # 
+# I needed help here. The problem is also not very well described.
+# https://www.reddit.com/r/adventofcode/comments/1yefnnp/comment/19tq381jilthg/
+# If I understood corectly, imagine the lights are placed in some nodes of a net (as in a fishing net)
+# you need to move around (yes, translate, rotate and flip, until it matches the desired positions)
+# I found this hard to undertand, even if the thread does help. The explanation was not clear to me, found this one 
+# irritating. It was also not clear if this was about testing multiple combinations of flips/transforms.
+
+square_side_len =len(top_row) 
+
+# Those lambdas are the exact formulas to rotate and flip a point! They look simpler than the classic grid
+# formulas (like size - 1 - col) because we are rotating around (0, 0) instead of around the center of a grid,
+# and letting row_offset and col_offset slide the grid back into place afterward.
+# See the explanation at the end
+
+# Note: this can also be solved by applying a flip h/v/skipping it, followed by a rotation, PLUS a translation.
+# I had code to do the first part, but didn't think of moving the grid around to try and align the points.
+
+transformations = (
+    lambda row, col: (row, col),
+    lambda row, col: (-col, row),
+    lambda row, col: (-row, -col),
+    lambda row, col: (col, -row),
+    lambda row, col: (row, -col),
+    lambda row, col: (-col, -row),
+    lambda row, col: (-row, col),
+    lambda row, col: (col, row),
+)
+
+target_1 = (47,30)
+target_2 = (29,59)
+target_3 = (56,35)
+
+orig_1 = light_positions[1]
+orig_2 = light_positions[2]
+orig_3 = light_positions[3]
+orig_2026 = light_positions[2026]
+
+for transform in transformations:
+    # Rotate/flip all three anchor points
+    rot_row_1, rot_col_1 = transform(*orig_1)
+    rot_row_2, rot_col_2 = transform(*orig_2)
+    rot_row_3, rot_col_3 = transform(*orig_3)
+
+    # Calculate the shift needed to align the first anchor point
+    row_offset = target_1[0] - rot_row_1
+    col_offset = target_1[1] - rot_col_1
+
+    # Check if the other two anchor points land on their exact targets
+    matches_2 = (rot_row_2 + row_offset, rot_col_2 + col_offset) == target_2
+    matches_3 = (rot_row_3 + row_offset, rot_col_3 + col_offset) == target_3
+
+    if matches_2 and matches_3:
+        rot_row_2026, rot_col_2026 = transform(*orig_2026)
+        result = (rot_row_2026 + row_offset, rot_col_2026 + col_offset)
+
+print(f"Result part 2: {str(result).replace('(','').replace(' ', '').replace(')','')}") # 36,53
 print("--- %s seconds ---" % (time.time() - start_time))
+
+"""
+1. Why There Is No Grid Size (N - 1) in the Formula
+
+In standard 2D geometry, rotating a point (x, y) around the origin (0, 0) uses:
+    x' = x * cos(theta) - y*sin(theta)
+    y' = x * sin(theta) + y*cos(theta)
+
+For 90° steps, sin(theta) and cos(theta) are always 0, 1, or -1, so the trigonometry simplifies directly to swapping
+coordinates and flipping signs:
+
+- 90° rotation (cos(90)=0, sin(90)=1): (x,y)->(-y, x)
+- 180° rotation (cos(180)=-1, sin(180) = 0: (x,y)->(-x,-y) 
+- 270° rotation (cos(270) = 0, sin(270)=-1): (x,y) -> (y,-x)
+
+2. Why Rotating Around (0, 0) Works Without Grid Bounds
+
+Normally, if you have a 10 × 10 grid (0 to 9) and flip horizontally, you write (row, 9 - col) to keep
+the coordinates between 0 and 9. If you use (row, -col) instead, the column numbers temporarily become
+negative (0 to -9). However, the relative spacing between every light is identical—the entire grid is
+just shifted 9 units to the left.
+
+When the code calculates the offset using the first anchor point:
+
+col_offset = target_1[1] - rot_col_1
+
+that col_offset automatically absorbs the 9 (plus whatever translation your puzzle input has) and
+shifts every point to the exact right spot. Because we don't even have to know the grid's width or
+height beforehand, rotating around (0, 0) works for any coordinate system—even infinite grids with
+negative coordinates.
+
+3. Visual Proof on a Single Point
+
+Take the point (row=2, col=5):
+• Original: (2, 5)
+• Flip horizontally (row, -col) -> (2, -5)
+• Rotate 90° (-col, row) ->  (-5, 2)
+• Rotate 180° (-row, -col) -> (-2, -5)
+
+Every rotation and flip of a square grid is just a combination of swapping row and col (2 choices)
+and putting a minus sign on row or col (2*2 = 4) choices), giving 2*4=8 possibilities.
+"""
