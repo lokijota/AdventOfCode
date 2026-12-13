@@ -133,16 +133,6 @@ result = 0
 
 # part 2.1 -- find the coordinates of 1, 2, 3 and 2026
 
-reference_points = dict()
-def store_reference_point(val, row, col):
-    if val in (1, 2, 3, 2026):
-        reference_points[val] = (row, col)
-
-    if len(reference_points) == 4: # we have all we need
-        return True
-    
-    return False
-
 ## for this it helps that we already have the top row calculated, we can start at row 2
 
 row = 1
@@ -154,8 +144,10 @@ while row < len(top_row):
 
     prev_row_set = set(prev_row)
 
-    left_edge_element = set(counts[prev_row[0]]) - prev_row_set
-    left_edge_element = left_edge_element.pop()
+    # left_edge_element = set(counts[prev_row[0]]) - prev_row_set
+    # left_edge_element = left_edge_element.pop()
+
+    left_edge_element = [item for item in counts[prev_row[0]] if item not in [coordinate_map[row-2][0], prev_row[1]]][0]
 
     left_edge_connections = counts[left_edge_element]
     left_edge_connections = list(set(left_edge_connections) - {prev_row[0]})
@@ -167,7 +159,7 @@ while row < len(top_row):
     # so when we get here, one element is to the right, the other is below
     # to know which is which, we have to "peek ahead"
 
-    if len(counts[left_edge_connections[0]]) == 3: # it's the edge
+    if len(counts[left_edge_connections[0]]) <= 3: # it's the edge
         next_row.append(left_edge_connections[0])
         current_row.append(left_edge_connections[1])
     else: # it's the element to the right
@@ -202,9 +194,14 @@ while row < len(top_row):
     prev_row = next_row
 
 
-for p in prev_row:
-    print(len(counts[p]))
+# for p in prev_row:
+#     print(len(counts[p]))
+
 # part 2.2 -- find the flips and rotations
+for idr, row in enumerate(coordinate_map):
+    for idc, value in enumerate(row):
+        if value in [1, 2, 3, 2026]:
+            print(f"{value} is at ({idr},{idc})")
 
 
 print("Result part 2: ", result) # 
